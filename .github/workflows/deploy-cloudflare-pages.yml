@@ -32,7 +32,6 @@ jobs:
         # CI remains automatic. A public deployment requires a deliberate, main-branch manual run.
         if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.deploy_production == true
         uses: cloudflare/wrangler-action@v3
-        environment: production
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
